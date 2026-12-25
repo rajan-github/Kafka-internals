@@ -163,7 +163,12 @@ These constants are defined here because different record representations need t
 
 This avoids duplicating binary layout assumptions across implementations.
 
-Note that the four bytes between the size and magic fields are version dependent. This diagram is a simplified view of the common framing, not the complete modern record batch header. 
+**Note:** The four bytes between the size and magic fields are version dependent. This diagram is a simplified view of the common framing, not the complete modern record batch header. 
+* For modern batches, those four bytes are the partition leader epoch.
+* For legacy messages, those four bytes are the CRC.
+
+Kafka can inspect the magic version without having to parse the entire message or batch structure.
+
 
 `SOFT_MAX_ARRAY_LENGTH`: Defines a conservative maximum array length.
 
