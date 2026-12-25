@@ -2,7 +2,7 @@
 
 **Source:** `MemoryRecordsBuilder.java`
 
- --
+ ---
 
 ## 1. Role
 
